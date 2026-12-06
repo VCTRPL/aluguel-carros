@@ -1,5 +1,3 @@
----
-
 # 🏷️ AlugaFácil: Sistema de Aluguel de Automóveis 🚗
 
 > [!NOTE]
