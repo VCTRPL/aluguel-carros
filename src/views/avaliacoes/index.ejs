@@ -1,0 +1,48 @@
+<%- include('../partials/cabecalho', { titulo: 'Análise de pedidos' }) %>
+
+<h1>Pedidos aguardando análise</h1>
+
+<% if (pendentes.length === 0) { %>
+  <p>Nenhum pedido pendente.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Cliente</th><th>Automóvel</th><th>Período</th><th>Criado em</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% pendentes.forEach((p) => { %>
+        <tr>
+          <td><%= p.cliente ? p.cliente.nome : '?' %></td>
+          <td><%= p.automovel ? `${p.automovel.marca} ${p.automovel.modelo}` : '?' %></td>
+          <td><%= formatarData(p.dataInicio) %> a <%= formatarData(p.dataFim) %></td>
+          <td><%= p.createdAt.toLocaleDateString('pt-BR') %></td>
+          <td><a href="/pedidos/<%= p._id %>">Analisar</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<h2>Aprovados por mim, aguardando execução</h2>
+
+<% if (aprovadosPorMim.length === 0) { %>
+  <p>Nenhum pedido aguardando execução.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Cliente</th><th>Automóvel</th><th>Período</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% aprovadosPorMim.forEach((p) => { %>
+        <tr>
+          <td><%= p.cliente ? p.cliente.nome : '?' %></td>
+          <td><%= p.automovel ? `${p.automovel.marca} ${p.automovel.modelo}` : '?' %></td>
+          <td><%= formatarData(p.dataInicio) %> a <%= formatarData(p.dataFim) %></td>
+          <td><a href="/pedidos/<%= p._id %>">Ver</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/rodape') %>

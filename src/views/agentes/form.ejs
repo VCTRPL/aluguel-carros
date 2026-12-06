@@ -1,0 +1,45 @@
+<%- include('../partials/cabecalho', { titulo: agente._id ? 'Editar agente' : 'Cadastro de agente' }) %>
+
+<h1><%= agente._id ? 'Editar agente' : 'Cadastro de agente' %></h1>
+
+<% if (erro) { %>
+  <article style="border-left: 4px solid #c0392b"><strong>Erro:</strong> <%= erro %></article>
+<% } %>
+
+<form action="<%= acao %>" method="POST">
+  <fieldset>
+    <legend><strong>Dados da empresa ou banco</strong></legend>
+    <label>Nome / Razão social <input name="nome" value="<%= agente.nome || '' %>" required></label>
+    <div class="grid">
+      <label>CNPJ (só números) <input name="cnpj" value="<%= agente.cnpj || '' %>" maxlength="14" required></label>
+      <label>Tipo
+        <select name="tipo" required>
+          <option value="EMPRESA" <%= agente.tipo === 'EMPRESA' ? 'selected' : '' %>>Empresa</option>
+          <option value="BANCO" <%= agente.tipo === 'BANCO' ? 'selected' : '' %>>Banco</option>
+        </select>
+      </label>
+    </div>
+    <label>E-mail <input type="email" name="email" value="<%= agente.email || '' %>" required></label>
+    <label>Senha <%= agente._id ? '(deixe em branco para manter)' : '' %>
+      <input type="password" name="senha" <%= agente._id ? '' : 'required' %>>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Endereço</strong></legend>
+    <div class="grid">
+      <label>Logradouro <input name="logradouro" value="<%= agente.endereco?.logradouro || '' %>" required></label>
+      <label>Número <input name="numero" value="<%= agente.endereco?.numero || '' %>" required></label>
+    </div>
+    <div class="grid">
+      <label>Cidade <input name="cidade" value="<%= agente.endereco?.cidade || '' %>" required></label>
+      <label>UF <input name="uf" value="<%= agente.endereco?.uf || '' %>" maxlength="2" required></label>
+      <label>CEP <input name="cep" value="<%= agente.endereco?.cep || '' %>" required></label>
+    </div>
+  </fieldset>
+
+  <button type="submit">Salvar</button>
+  <a href="/">Cancelar</a>
+</form>
+
+<%- include('../partials/rodape') %>

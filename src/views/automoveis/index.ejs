@@ -1,0 +1,39 @@
+<%- include('../partials/cabecalho', { titulo: 'Automóveis' }) %>
+
+<h1>Automóveis</h1>
+<a href="/automoveis/novo" role="button">Cadastrar meu automóvel</a>
+
+<% if (automoveis.length === 0) { %>
+  <p>Nenhum automóvel cadastrado.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Marca / Modelo</th><th>Ano</th><th>Placa</th><th>Matrícula</th><th>Proprietário</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% automoveis.forEach((a) => {
+           const dono = a.proprietario;
+           const tipoDono = !dono ? '?' : (dono.perfil === 'Cliente' ? 'Cliente' : (dono.tipo === 'BANCO' ? 'Banco' : 'Empresa'));
+           const ehMeu = dono && String(dono._id) === usuarioLogado.id; %>
+        <tr>
+          <td><%= a.marca %> <%= a.modelo %></td>
+          <td><%= a.ano %></td>
+          <td><%= a.placa %></td>
+          <td><%= a.matricula %></td>
+          <td><%= dono ? dono.nome : '(removido)' %> <small>(<%= tipoDono %>)</small></td>
+          <td>
+            <% if (ehMeu) { %>
+              <a href="/automoveis/<%= a._id %>/editar">Editar</a> |
+              <form action="/automoveis/<%= a._id %>?_method=DELETE" method="POST" style="display:inline"
+                    onsubmit="return confirm('Excluir este automóvel?')">
+                <button type="submit" class="secondary outline" style="padding:2px 8px">Excluir</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/rodape') %>

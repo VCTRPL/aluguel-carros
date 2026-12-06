@@ -1,0 +1,105 @@
+<%- include('../partials/cabecalho', { titulo: 'Pedido' }) %>
+
+<h1>Pedido de aluguel</h1>
+
+<article>
+  <p><strong>Status:</strong> <%= rotuloStatus(pedido.status) %></p>
+  <p><strong>Cliente:</strong> <%= pedido.cliente.nome %> (CPF <%= pedido.cliente.cpf %>)</p>
+  <p><strong>Automóvel:</strong>
+    <%= pedido.automovel ? `${pedido.automovel.marca} ${pedido.automovel.modelo} ${pedido.automovel.ano} - ${pedido.automovel.placa}` : '(removido)' %>
+  </p>
+  <p><strong>Período:</strong> <%= formatarData(pedido.dataInicio) %> a <%= formatarData(pedido.dataFim) %></p>
+  <p><strong>Criado em:</strong> <%= pedido.createdAt.toLocaleString('pt-BR') %></p>
+</article>
+
+<% if (pedido.avaliacao) { %>
+  <article>
+    <h3>Avaliação financeira</h3>
+    <p><strong>Parecer:</strong> <%= rotuloStatus(pedido.avaliacao.parecer) %></p>
+    <p><strong>Agente:</strong> <%= pedido.avaliacao.agente ? pedido.avaliacao.agente.nome : '?' %></p>
+    <p><strong>Data da análise:</strong> <%= pedido.avaliacao.dataAnalise.toLocaleString('pt-BR') %></p>
+    <p><strong>Justificativa:</strong> <%= pedido.avaliacao.observacao %></p>
+  </article>
+<% } %>
+
+<% if (contrato) { %>
+  <article>
+    <h3>Contrato de crédito</h3>
+    <p><strong>Banco:</strong> <%= contrato.banco ? contrato.banco.nome : '?' %></p>
+    <p><strong>Valor financiado:</strong> R$ <%= contrato.valorFinanciado.toFixed(2) %></p>
+    <p><strong>Prazo:</strong> <%= contrato.prazoMeses %> meses</p>
+    <p><strong>Situação:</strong> <%= contrato.situacao %></p>
+  </article>
+<% } else if (usuarioLogado.tipo === 'BANCO' && pedido.status === 'APROVADO') { %>
+  <article>
+    <h3>Conceder contrato de crédito</h3>
+    <form action="/contratos" method="POST">
+      <input type="hidden" name="pedido" value="<%= pedido._id %>">
+      <div class="grid">
+        <label>Valor financiado (R$) <input type="number" name="valorFinanciado" step="0.01" min="1" required></label>
+        <label>Prazo (meses) <input type="number" name="prazoMeses" min="1" max="120" required></label>
+      </div>
+      <button type="submit">Conceder crédito</button>
+    </form>
+  </article>
+<% } %>
+
+<% if (usuarioLogado.perfil === 'Agente') { %>
+  <article>
+    <h3>Situação financeira do cliente</h3>
+    <% if (pedido.cliente.empregos.length === 0) { %>
+      <p>Nenhum vínculo empregatício declarado.</p>
+    <% } else { %>
+      <ul>
+        <% pedido.cliente.empregos.forEach((e) => { %>
+          <li><%= e.entidadeEmpregadora %>: R$ <%= e.rendimento.toFixed(2) %></li>
+        <% }) %>
+      </ul>
+      <p><strong>Renda total:</strong> R$ <%= pedido.cliente.empregos.reduce((s, e) => s + e.rendimento, 0).toFixed(2) %></p>
+    <% } %>
+    <p><strong>Profissão:</strong> <%= pedido.cliente.profissao %></p>
+  </article>
+
+  <% if (pedido.status === 'EM_ANALISE') { %>
+    <article>
+      <h3>Registrar avaliação</h3>
+      <form action="/avaliacoes/<%= pedido._id %>" method="POST">
+        <label>Parecer
+          <select name="parecer" required>
+            <option value="">Selecione...</option>
+            <option value="APROVADO">Aprovado</option>
+            <option value="REPROVADO">Reprovado</option>
+          </select>
+        </label>
+        <label>Justificativa
+          <textarea name="observacao" rows="3" required></textarea>
+        </label>
+        <button type="submit">Registrar avaliação</button>
+      </form>
+    </article>
+  <% } %>
+
+  <% if (pedido.status === 'APROVADO' && String(pedido.agenteResponsavel) === usuarioLogado.id) { %>
+    <form action="/avaliacoes/<%= pedido._id %>/executar" method="POST"
+          onsubmit="return confirm('Confirmar a execução do contrato?')">
+      <button type="submit">Colocar contrato em execução</button>
+    </form>
+  <% } %>
+
+  <a href="/avaliacoes" role="button" class="outline">Voltar</a>
+<% } %>
+
+<% if (usuarioLogado.perfil === 'Cliente') { %>
+  <% if (pedido.podeSerEditado()) { %>
+    <a href="/pedidos/<%= pedido._id %>/editar" role="button">Editar</a>
+  <% } %>
+  <% if (pedido.podeSerCancelado()) { %>
+    <form action="/pedidos/<%= pedido._id %>/cancelar" method="POST" style="display:inline"
+          onsubmit="return confirm('Cancelar este pedido?')">
+      <button type="submit" class="secondary">Cancelar pedido</button>
+    </form>
+  <% } %>
+  <a href="/pedidos" role="button" class="outline">Voltar</a>
+<% } %>
+
+<%- include('../partials/rodape') %>

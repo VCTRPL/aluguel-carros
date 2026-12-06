@@ -1,14 +1,16 @@
 const express = require('express');
 const controller = require('../controllers/clienteController');
+const { exigirPerfil, exigirProprioUsuario, exigirProprioClienteOuAgente } = require('../middlewares/auth');
 
 const router = express.Router();
 
-router.get('/', controller.listar);
 router.get('/novo', controller.formNovo);
 router.post('/', controller.criar);
-router.get('/:id', controller.detalhar);
-router.get('/:id/editar', controller.formEditar);
-router.put('/:id', controller.atualizar);
-router.delete('/:id', controller.excluir);
+
+router.get('/', exigirPerfil('Agente'), controller.listar);
+router.get('/:id', exigirProprioClienteOuAgente, controller.detalhar);
+router.get('/:id/editar', exigirProprioUsuario, controller.formEditar);
+router.put('/:id', exigirProprioUsuario, controller.atualizar);
+router.delete('/:id', exigirProprioUsuario, controller.excluir);
 
 module.exports = router;

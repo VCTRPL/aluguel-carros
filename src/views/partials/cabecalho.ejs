@@ -9,6 +9,27 @@
 <body>
   <main class="container">
     <nav>
-      <ul><li><strong>Aluguel de Carros</strong></li></ul>
-      <ul><li><a href="/clientes">Clientes</a></li></ul>
+      <ul><li><a href="/"><strong>Aluguel de Carros</strong></a></li></ul>
+      <ul>
+        <% if (usuarioLogado) { %>
+                    <li><a href="/agentes">Agentes</a></li>          
+                    <li><a href="/automoveis">Automóveis</a></li>
+                    <% if (usuarioLogado.perfil === 'Agente') { %>
+                        <li><a href="/clientes">Clientes</a></li>
+                        <li><a href="/avaliacoes">Análise de pedidos</a></li>
+          <% } else { %>
+            <li><a href="/clientes/<%= usuarioLogado.id %>">Meus dados</a></li>
+            <li><a href="/pedidos">Meus pedidos</a></li>
+          <% } %>
+          <li><small><%= usuarioLogado.nome %> (<%= usuarioLogado.perfil %>)</small></li>
+          <li>
+            <form action="/logout" method="POST" style="margin:0">
+              <button type="submit" class="secondary outline" style="padding:2px 10px">Sair</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li><a href="/login">Entrar</a></li>
+          <li><a href="/clientes/novo">Cadastrar</a></li>
+        <% } %>
+      </ul>
     </nav>

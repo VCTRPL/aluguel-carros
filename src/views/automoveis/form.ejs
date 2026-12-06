@@ -1,0 +1,26 @@
+<%- include('../partials/cabecalho', { titulo: automovel._id ? 'Editar automóvel' : 'Novo automóvel' }) %>
+
+<h1><%= automovel._id ? 'Editar automóvel' : 'Novo automóvel' %></h1>
+
+<% if (erro) { %>
+  <article style="border-left: 4px solid #c0392b"><strong>Erro:</strong> <%= erro %></article>
+<% } %>
+
+<form action="<%= acao %>" method="POST">
+  <div class="grid">
+    <label>Marca <input name="marca" value="<%= automovel.marca || '' %>" required></label>
+    <label>Modelo <input name="modelo" value="<%= automovel.modelo || '' %>" required></label>
+    <label>Ano <input type="number" name="ano" value="<%= automovel.ano || '' %>" required></label>
+  </div>
+  <div class="grid">
+    <label>Placa <input name="placa" value="<%= automovel.placa || '' %>" maxlength="7" required></label>
+    <label>Matrícula (RENAVAM ou chassi)
+  <input name="matricula" value="<%= automovel.matricula || '' %>" maxlength="17" required>
+</label>
+  </div>
+  <p><small>O proprietário será você (<%= usuarioLogado.nome %>).</small></p>
+  <button type="submit">Salvar</button>
+  <a href="/automoveis">Cancelar</a>
+</form>
+
+<%- include('../partials/rodape') %>

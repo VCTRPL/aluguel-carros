@@ -1,0 +1,35 @@
+<%- include('../partials/cabecalho', { titulo: 'Contratos de crédito' }) %>
+
+<h1>Meus contratos de crédito</h1>
+
+<% if (contratos.length === 0) { %>
+  <p>Nenhum contrato concedido.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Cliente</th><th>Automóvel</th><th>Valor</th><th>Prazo</th><th>Situação</th></tr>
+    </thead>
+    <tbody>
+      <% contratos.forEach((c) => { %>
+        <tr>
+          <td><%= c.pedido && c.pedido.cliente ? c.pedido.cliente.nome : '?' %></td>
+          <td><%= c.pedido && c.pedido.automovel ? `${c.pedido.automovel.marca} ${c.pedido.automovel.modelo}` : '?' %></td>
+          <td>R$ <%= c.valorFinanciado.toFixed(2) %></td>
+          <td><%= c.prazoMeses %> meses</td>
+          <td>
+            <form action="/contratos/<%= c._id %>/situacao?_method=PUT" method="POST" style="display:flex; gap:4px; margin:0">
+              <select name="situacao" style="margin:0">
+                <% situacoes.forEach((s) => { %>
+                  <option value="<%= s %>" <%= c.situacao === s ? 'selected' : '' %>><%= s %></option>
+                <% }) %>
+              </select>
+              <button type="submit" class="outline" style="padding:2px 8px; margin:0">Salvar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/rodape') %>

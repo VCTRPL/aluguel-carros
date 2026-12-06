@@ -1,0 +1,27 @@
+<%- include('../partials/cabecalho', { titulo: 'Meus pedidos' }) %>
+
+<h1>Meus pedidos</h1>
+<a href="/pedidos/novo" role="button">Novo pedido</a>
+
+<% if (pedidos.length === 0) { %>
+  <p>Você ainda não fez nenhum pedido.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Automóvel</th><th>Período</th><th>Criado em</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% pedidos.forEach((p) => { %>
+        <tr>
+          <td><%= p.automovel ? `${p.automovel.marca} ${p.automovel.modelo} (${p.automovel.placa})` : '(removido)' %></td>
+          <td><%= formatarData(p.dataInicio) %> a <%= formatarData(p.dataFim) %></td>
+          <td><%= p.createdAt.toLocaleDateString('pt-BR') %></td>
+          <td><strong><%= rotuloStatus(p.status) %></strong></td>
+          <td><a href="/pedidos/<%= p._id %>">Ver</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/rodape') %>

@@ -1,0 +1,21 @@
+<%- include('../partials/cabecalho', { titulo: 'Agentes' }) %>
+
+<h1>Agentes</h1>
+
+<table>
+  <thead>
+    <tr><th>Nome</th><th>CNPJ</th><th>Tipo</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% agentes.forEach((a) => { %>
+      <tr>
+        <td><%= a.nome %></td>
+        <td><%= a.cnpj %></td>
+        <td><%= a.tipo %></td>
+        <td><a href="/agentes/<%= a._id %>">Ver</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/rodape') %>

@@ -1,0 +1,17 @@
+<%- include('../partials/cabecalho', { titulo: 'Entrar' }) %>
+
+<article style="max-width: 420px; margin: 2rem auto">
+  <h1>Entrar</h1>
+  <% if (erro) { %>
+    <p style="color:#c0392b"><%= erro %></p>
+  <% } %>
+  <form action="/login" method="POST">
+    <label>E-mail <input type="email" name="email" value="<%= email %>" required></label>
+    <label>Senha <input type="password" name="senha" required></label>
+    <button type="submit">Entrar</button>
+  </form>
+  <p>Não tem conta? <a href="/clientes/novo">Cadastre-se como cliente</a></p>
+    <p>É uma empresa ou banco? <a href="/agentes/novo">Cadastre-se como agente</a></p>
+</article>
+
+<%- include('../partials/rodape') %>

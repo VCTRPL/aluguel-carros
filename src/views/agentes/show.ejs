@@ -1,0 +1,23 @@
+<%- include('../partials/cabecalho', { titulo: agente.nome }) %>
+
+<h1><%= agente.nome %></h1>
+
+<article>
+  <p><strong>Tipo:</strong> <%= agente.tipo %></p>
+  <p><strong>CNPJ:</strong> <%= agente.cnpj %></p>
+  <p><strong>E-mail:</strong> <%= agente.email %></p>
+  <p><strong>Endereço:</strong>
+    <%= agente.endereco.logradouro %>, <%= agente.endereco.numero %> -
+    <%= agente.endereco.cidade %>/<%= agente.endereco.uf %> - CEP <%= agente.endereco.cep %>
+  </p>
+</article>
+
+<% if (usuarioLogado.id === String(agente._id)) { %>
+  <a href="/agentes/<%= agente._id %>/editar" role="button">Editar meus dados</a>
+  <form action="/agentes/<%= agente._id %>?_method=DELETE" method="POST" style="display:inline"
+        onsubmit="return confirm('Excluir sua conta?')">
+    <button type="submit" class="secondary">Excluir conta</button>
+  </form>
+<% } %>
+
+<%- include('../partials/rodape') %>

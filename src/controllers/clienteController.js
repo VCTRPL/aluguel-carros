@@ -1,5 +1,6 @@
 const Cliente = require('../models/Cliente');
-
+const traduzirErro = require('../utils/traduzirErro');
+const Pedido = require('../models/PedidoAluguel');
 function montarDados(body) {
   const empregos = (body.empregos || []).filter((e) => e.entidadeEmpregadora?.trim());
   return {
@@ -20,14 +21,6 @@ function montarDados(body) {
   };
 }
 
-function traduzirErro(erro) {
-  if (erro.code === 11000) return 'CPF ou e-mail já cadastrado.';
-  if (erro.name === 'ValidationError') {
-    return Object.values(erro.errors).map((e) => e.message).join(' ');
-  }
-  return 'Erro inesperado: ' + erro.message;
-}
-
 async function listar(req, res) {
   const clientes = await Cliente.find().sort({ nome: 1 });
   res.render('clientes/index', { clientes });
@@ -41,7 +34,7 @@ async function criar(req, res) {
   const dados = montarDados(req.body);
   try {
     await Cliente.create(dados);
-    res.redirect('/clientes');
+    res.redirect('/login');
   } catch (erro) {
     res.status(400).render('clientes/form', { cliente: dados, erro: traduzirErro(erro), acao: '/clientes' });
   }
@@ -62,6 +55,7 @@ async function formEditar(req, res) {
 async function atualizar(req, res) {
   const cliente = await Cliente.findById(req.params.id);
   if (!cliente) return res.status(404).send('Cliente não encontrado');
+  req.session.usuario.nome = cliente.nome;
 
   const dados = montarDados(req.body);
   if (!dados.senha) delete dados.senha;
@@ -80,8 +74,11 @@ async function atualizar(req, res) {
 }
 
 async function excluir(req, res) {
+      if (await Pedido.exists({ cliente: req.params.id })) {
+    return res.status(400).render('erro', { mensagem: 'Você possui pedidos registrados e não pode excluir sua conta.' });
+  }
   await Cliente.findByIdAndDelete(req.params.id);
-  res.redirect('/clientes');
+  req.session.destroy(() => res.redirect('/login'));
 }
 
 module.exports = { listar, formNovo, criar, detalhar, formEditar, atualizar, excluir };

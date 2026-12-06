@@ -1,0 +1,11 @@
+@startuml estados-pedido
+[*] --> EM_ANALISE : cliente cria
+EM_ANALISE --> APROVADO : agente aprova
+EM_ANALISE --> REPROVADO : agente reprova
+EM_ANALISE --> CANCELADO : cliente cancela
+APROVADO --> CANCELADO : cliente cancela
+APROVADO --> CONTRATO_EM_EXECUCAO : agente responsável confirma
+REPROVADO --> [*]
+CANCELADO --> [*]
+CONTRATO_EM_EXECUCAO --> [*]
+@enduml

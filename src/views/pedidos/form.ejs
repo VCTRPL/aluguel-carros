@@ -1,0 +1,28 @@
+<%- include('../partials/cabecalho', { titulo: pedido._id ? 'Editar pedido' : 'Novo pedido' }) %>
+
+<h1><%= pedido._id ? 'Editar pedido' : 'Novo pedido' %></h1>
+
+<% if (erro) { %>
+  <article style="border-left: 4px solid #c0392b"><strong>Erro:</strong> <%= erro %></article>
+<% } %>
+
+<form action="<%= acao %>" method="POST">
+  <label>Automóvel
+    <select name="automovel" required>
+      <option value="">Selecione...</option>
+      <% automoveis.forEach((a) => { %>
+        <option value="<%= a._id %>" <%= String(pedido.automovel) === String(a._id) ? 'selected' : '' %>>
+          <%= a.marca %> <%= a.modelo %> <%= a.ano %> - <%= a.placa %> (de <%= a.proprietario ? a.proprietario.nome : '?' %>)
+        </option>
+      <% }) %>
+    </select>
+  </label>
+  <div class="grid">
+    <label>Data de início <input type="date" name="dataInicio" value="<%= paraInputData(pedido.dataInicio) %>" required></label>
+    <label>Data de término <input type="date" name="dataFim" value="<%= paraInputData(pedido.dataFim) %>" required></label>
+  </div>
+  <button type="submit">Salvar</button>
+  <a href="/pedidos">Cancelar</a>
+</form>
+
+<%- include('../partials/rodape') %>
