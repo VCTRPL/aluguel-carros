@@ -1,0 +1,47 @@
+@startuml pacotes
+package "Apresentação" {
+  package views {
+    [clientes]
+    [pedidos]
+    [avaliacoes]
+    [automoveis]
+    [auth]
+  }
+}
+
+package "Controle" {
+  package routes {
+    [rotas por recurso]
+  }
+  package middlewares {
+    [autenticacao]
+    [autorizacaoPorPerfil]
+  }
+  package controllers {
+    [controllers por recurso]
+  }
+}
+
+package "Modelo" {
+  package models {
+    [Usuario]
+    [Cliente]
+    [Agente]
+    [Automovel]
+    [PedidoAluguel]
+    [ContratoCredito]
+  }
+}
+
+package "Infraestrutura" {
+  package config {
+    [conexaoMongoDB]
+  }
+}
+
+routes ..> middlewares
+routes ..> controllers
+controllers ..> models
+controllers ..> views
+models ..> config
+@enduml

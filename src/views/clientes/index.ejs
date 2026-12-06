@@ -1,0 +1,34 @@
+<%- include('../partials/cabecalho', { titulo: 'Clientes' }) %>
+
+<h1>Clientes</h1>
+<a href="/clientes/novo" role="button">Novo cliente</a>
+
+<% if (clientes.length === 0) { %>
+  <p>Nenhum cliente cadastrado.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>CPF</th><th>Profissão</th><th>Renda total</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      <% clientes.forEach((c) => { %>
+        <tr>
+          <td><%= c.nome %></td>
+          <td><%= c.cpf %></td>
+          <td><%= c.profissao %></td>
+          <td>R$ <%= c.rendaTotal().toFixed(2) %></td>
+          <td>
+            <a href="/clientes/<%= c._id %>">Ver</a> |
+            <a href="/clientes/<%= c._id %>/editar">Editar</a> |
+            <form action="/clientes/<%= c._id %>?_method=DELETE" method="POST" style="display:inline"
+                  onsubmit="return confirm('Excluir <%= c.nome %>?')">
+              <button type="submit" class="secondary outline" style="padding:2px 8px">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/rodape') %>

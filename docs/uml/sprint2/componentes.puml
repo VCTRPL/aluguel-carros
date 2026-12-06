@@ -1,0 +1,32 @@
+@startuml componentes
+skinparam componentStyle uml2
+
+actor "Usuário" as U
+
+node "Navegador" {
+  [Interface Web\n(HTML + Pico CSS)] as UI
+}
+
+node "Servidor Node.js" {
+  package "Aplicação Express (MVC)" {
+    [Rotas] as R
+    [Controllers] as C
+    [Views EJS] as V
+    [Models Mongoose] as M
+  }
+  () "HTTP" as HTTP
+  R - HTTP
+}
+
+cloud "MongoDB Atlas" {
+  database "aluguel-carros\n(coleção usuarios)" as DB
+}
+
+U --> UI
+UI --> HTTP : requisições\nGET / POST / PUT / DELETE
+R --> C
+C --> M
+C --> V
+V ..> UI : HTML renderizado
+M --> DB : driver MongoDB\n(TLS)
+@enduml

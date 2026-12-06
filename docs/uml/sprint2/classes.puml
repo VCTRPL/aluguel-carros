@@ -1,0 +1,112 @@
+@startuml classes
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Usuario {
+  - nome: String
+  - email: String
+  - senha: String
+  - perfil: String
+  - createdAt: Date
+  - updatedAt: Date
+  + autenticar(senha: String): Boolean
+}
+
+class Endereco {
+  - logradouro: String
+  - numero: String
+  - cidade: String
+  - uf: String
+  - cep: String
+}
+
+class Cliente {
+  - cpf: String
+  - rg: String
+  - profissao: String
+  + rendaTotal(): Number
+}
+
+class EmpregoRendimento {
+  - entidadeEmpregadora: String
+  - rendimento: Number
+}
+
+class Agente {
+  - cnpj: String
+  - tipo: TipoAgente
+  + ehBanco(): Boolean
+}
+
+enum TipoAgente {
+  EMPRESA
+  BANCO
+}
+
+class Automovel {
+  - matricula: String
+  - placa: String
+  - marca: String
+  - modelo: String
+  - ano: Integer
+}
+
+class PedidoAluguel {
+  - dataCriacao: Date
+  - dataInicio: Date
+  - dataFim: Date
+  - status: StatusPedido
+  + cancelar(): void
+  + registrarAvaliacao(a: AvaliacaoFinanceira): void
+  + colocarEmExecucao(): void
+}
+
+enum StatusPedido {
+  EM_ANALISE
+  APROVADO
+  REPROVADO
+  CANCELADO
+  CONTRATO_EM_EXECUCAO
+}
+
+class AvaliacaoFinanceira {
+  - dataAnalise: Date
+  - parecer: Parecer
+  - observacao: String
+}
+
+enum Parecer {
+  APROVADO
+  REPROVADO
+}
+
+class ContratoCredito {
+  - valorFinanciado: Number
+  - prazoMeses: Integer
+  - situacao: SituacaoCredito
+}
+
+enum SituacaoCredito {
+  ATIVO
+  QUITADO
+  CANCELADO
+}
+
+Usuario <|-- Cliente
+Usuario <|-- Agente
+Usuario *-- "1" Endereco
+Agente ..> TipoAgente
+
+Cliente "1" *-- "0..3" EmpregoRendimento : possui >
+Cliente "1" -- "0..*" PedidoAluguel : solicita >
+PedidoAluguel "0..*" --> "1" Automovel : refere-se a >
+PedidoAluguel "1" *-- "0..1" AvaliacaoFinanceira
+AvaliacaoFinanceira "0..*" --> "1" Agente : realizada por >
+PedidoAluguel "1" -- "0..1" ContratoCredito
+ContratoCredito "0..*" --> "1" Agente : concedido por\n{tipo = BANCO} >
+Automovel "0..*" --> "1" Usuario : proprietário >
+note bottom of Automovel
+  Não pode ser excluído
+  se possuir pedidos.
+end note
+@enduml

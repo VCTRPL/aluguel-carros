@@ -1,0 +1,21 @@
+{
+  "name": "aluguel-carros",
+  "version": "1.0.0",
+  "description": "Sistema de gestão de pedidos de aluguel de automóveis",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

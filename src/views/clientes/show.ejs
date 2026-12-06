@@ -1,0 +1,31 @@
+<%- include('../partials/cabecalho', { titulo: cliente.nome }) %>
+
+<h1><%= cliente.nome %></h1>
+
+<article>
+  <p><strong>E-mail:</strong> <%= cliente.email %></p>
+  <p><strong>CPF:</strong> <%= cliente.cpf %> | <strong>RG:</strong> <%= cliente.rg %></p>
+  <p><strong>Profissão:</strong> <%= cliente.profissao %></p>
+  <p><strong>Endereço:</strong>
+    <%= cliente.endereco.logradouro %>, <%= cliente.endereco.numero %> -
+    <%= cliente.endereco.cidade %>/<%= cliente.endereco.uf %> - CEP <%= cliente.endereco.cep %>
+  </p>
+  <p><strong>Cadastrado em:</strong> <%= cliente.createdAt.toLocaleDateString('pt-BR') %></p>
+</article>
+
+<h2>Vínculos empregatícios</h2>
+<% if (cliente.empregos.length === 0) { %>
+  <p>Nenhum vínculo cadastrado.</p>
+<% } else { %>
+  <ul>
+    <% cliente.empregos.forEach((e) => { %>
+      <li><%= e.entidadeEmpregadora %>: R$ <%= e.rendimento.toFixed(2) %></li>
+    <% }) %>
+  </ul>
+  <p><strong>Renda total:</strong> R$ <%= cliente.rendaTotal().toFixed(2) %></p>
+<% } %>
+
+<a href="/clientes/<%= cliente._id %>/editar" role="button">Editar</a>
+<a href="/clientes" role="button" class="secondary">Voltar</a>
+
+<%- include('../partials/rodape') %>
