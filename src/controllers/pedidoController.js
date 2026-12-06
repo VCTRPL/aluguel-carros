@@ -78,13 +78,6 @@ async function atualizar(req, res) {
   try {
     pedido.set(dados);
     await pedido.save();
-    async function cancelar(req, res) {
-  ...
-  try {
-    pedido.cancelar();
-    await pedido.save();
-    await Contrato.updateOne({ pedido: pedido._id, situacao: 'ATIVO' }, { situacao: 'CANCELADO' });
-    res.redirect(`/pedidos/${pedido._id}`);
     res.redirect(`/pedidos/${pedido._id}`);
   } catch (erro) {
     res.status(400).render('pedidos/form', {
@@ -102,6 +95,7 @@ async function cancelar(req, res) {
   try {
     pedido.cancelar();
     await pedido.save();
+    await Contrato.updateOne({ pedido: pedido._id, situacao: 'ATIVO' }, { situacao: 'CANCELADO' });
     res.redirect(`/pedidos/${pedido._id}`);
   } catch (erro) {
     res.status(400).render('erro', { mensagem: erro.message });
