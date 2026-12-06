@@ -1,0 +1,46 @@
+@startuml casos-de-uso
+left to right direction
+
+actor "Usuário" as Usuario
+actor "Cliente" as Cliente
+actor "Agente" as Agente
+actor "Agente Banco" as Banco
+
+Usuario <|-- Cliente
+Usuario <|-- Agente
+Agente <|-- Banco
+
+rectangle "Sistema de Aluguel de Automóveis" {
+  usecase "Fazer login" as UC01
+  usecase "Cadastrar-se como cliente" as UC02
+  usecase "Cadastrar-se como agente" as UC03
+  usecase "Manter dados do cliente" as UC04
+  usecase "Manter rendimentos (até 3)" as UC05
+  usecase "Manter automóveis" as UC06
+  usecase "Criar pedido de aluguel" as UC07
+  usecase "Consultar pedidos e status" as UC08
+  usecase "Editar pedido" as UC09
+  usecase "Cancelar pedido" as UC10
+  usecase "Consultar pedidos pendentes" as UC11
+  usecase "Avaliar pedido" as UC12
+  usecase "Colocar contrato em execução" as UC13
+  usecase "Conceder contrato de crédito" as UC14
+}
+
+Usuario --> UC01
+Usuario --> UC06
+Cliente --> UC02
+Cliente --> UC04
+Cliente --> UC07
+Cliente --> UC08
+Cliente --> UC09
+Cliente --> UC10
+Agente --> UC03
+Agente --> UC11
+Agente --> UC12
+Agente --> UC13
+Banco --> UC14
+
+UC04 <.. UC05 : <<extend>>
+UC12 <.. UC14 : <<extend>>
+@enduml
